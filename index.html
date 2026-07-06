@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <!-- SEO Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolOfler SHOP | مارکت تخصصی اکانت فری فایر</title>
+    <meta name="description" content="SolOfler SHOP - خرید و فروش امن اکانت‌های فری فایر، ثبت آگهی، ارتباط با واسطه و ادمین.">
+    <meta name="keywords" content="SolOfler, SolOfler SHOP, فری فایر, خرید اکانت, فروش اکانت, آگهی اکانت, مارکت گیمینگ">
+    <meta name="author" content="SolOfler SHOP">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "IRANSans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #111827 0%, #020617 40%, #000000 100%);
+            color: #e5e7eb;
+            min-height: 100vh;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #020617 0%, #000000 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loader-ring {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid rgba(59, 130, 246, 0.2);
+            border-top-color: #3b82f6;
+            border-right-color: #22d3ee;
+            animation: spin 1.2s linear infinite;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.7);
+        }
+
+        .loader-text {
+            position: absolute;
+            margin-top: 140px;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        /* Glassmorphism Card Base */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(17, 24, 39, 0.75));
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow:
+                0 18px 40px rgba(15, 23, 42, 0.9),
+                0 0 40px rgba(37, 99, 235, 0.35);
+            backdrop-filter: blur(18px);
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 55%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid rgba(59, 130, 246, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 70%);
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.7);
+        }
+
+        .nav-logo img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .nav-subtitle {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            color: #cbd5f5;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1px solid transparent;
+            background: linear-gradient(120deg, rgba(59, 130, 246, 0.6), rgba(56, 189, 248, 0.6)) border-box;
+            mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-link:hover {
+            color: #f9fafb;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.25), transparent 70%);
+        }
+
+        .nav-link:hover::after {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #2563eb, #22d3ee);
+            color: #f9fafb;
+            font-weight: 600;
+            box-shadow:
+                0 0 18px rgba(37, 99, 235, 0.9),
+                0 0 30px rgba(56, 189, 248, 0.7);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-cta i {
+            font-size: 0.9rem;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow:
+                0 0 25px rgba(37, 99, 235, 1),
+                0 0 40px rgba(56, 189, 248, 0.9);
+        }
+
+        /* Center Logo */
+        .center-logo-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .center-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 999px;
+            border: 2px solid rgba(59, 130, 246, 0.9);
+            background: radial-gradient(circle at center, #020617 0%, #000000 70%);
+            box-shadow:
+                0 0 35px rgba(37, 99, 235, 0.9),
+                0 0 60px rgba(56, 189, 248, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .center-logo::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: inherit;
+            border: 1px dashed rgba(148, 163, 184, 0.4);
+        }
+
+        .center-logo img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            color: #e5e7eb;
+        }
+
+        .section-header span {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .section-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.4), rgba(15, 23, 42, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f9fafb;
+            box-shadow: 0 0 18px rgba(37, 99, 235, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Home / Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(120deg, #f9fafb, #60a5fa);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text h3 {
+            font-size: 1rem;
+            color: #cbd5f5;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-text p {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: radial-gradient(circle at center, rgba(37, 99, 235, 0.35), rgba(15, 23, 42, 0.9));
+            color: #e5e7eb;
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-highlight i {
+            color: #22d3ee;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-glow {
+            position: relative;
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            background: radial-gradient(circle at center, #2563eb, #0f172a);
+            color: #f9fafb;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow:
+                0 0 20px rgba(37, 99, 235, 1),
+                0 0 35px rgba(56, 189, 248, 0.9);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-glow::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+            opacity: 0.7;
+        }
+
+        .btn-glow i {
+            font-size: 1rem;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-1px) scale(1.03);
+            background: radial-gradient(circle at center, #1d4ed8, #020617);
+            box-shadow:
+                0 0 26px rgba(37, 99, 235, 1),
+                0 0 45px rgba(56, 189, 248, 1);
+        }
+
+        .btn-secondary {
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.9));
+            color: #cbd5f5;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary i {
+            color: #60a5fa;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(59, 130, 246, 0.9);
+            color: #f9fafb;
+            box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+        }
+
+        .hero-card {
+            position: relative;
+        }
+
+        .hero-card-inner {
+            border-radius: 18px;
+            padding: 1.4rem;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 0.85));
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            box-shadow:
+                0 18px 40px rgba(15, 23, 42, 0.9),
+                0 0 40px rgba(37, 99, 235, 0.45);
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-card-header span {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .hero-card-title {
+            font-size: 0.9rem;
+            color: #e5e7eb;
+            font-weight: 600;
+        }
+
+        .hero-card-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: radial-gradient(circle at center, rgba(22, 163, 74, 0.4), rgba(15, 23, 42, 0.9));
+            color: #bbf7d0;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .hero-card-badge i {
+            font-size: 0.8rem;
+        }
+
+        .hero-card-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .hero-card-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-card-list li i {
+            color: #22d3ee;
+            font-size: 0.8rem;
+        }
+
+        /* Social Section */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .social-item {
+            position: relative;
+            padding: 1rem;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(17, 24, 39, 0.85));
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+        }
+
+        .social-item h3 {
+            font-size: 0.9rem;
+            color: #e5e7eb;
+            margin-bottom: 0.4rem;
+        }
+
+        .social-item p {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .social-item span {
+            font-size: 0.8rem;
+            color: #60a5fa;
+        }
+
+        /* Contact Section */
+        .contact-text {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .contact-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: #e5e7eb;
+            line-height: 1.9;
+        }
+
+        .contact-list li strong {
+            color: #60a5fa;
+        }
+
+        .contact-list a {
+            color: #22d3ee;
+            word-break: break-all;
+        }
+
+        /* Buttons Section */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .btn-social {
+            position: relative;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.95));
+            color: #e5e7eb;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+        }
+
+        .btn-social-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .btn-social-label {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.15rem;
+        }
+
+        .btn-social-label span:first-child {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-social-label span:last-child {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .btn-social:hover {
+            transform: translateY(-2px) scale(1.02);
+            border-color: rgba(59, 130, 246, 0.9);
+            box-shadow:
+                0 0 22px rgba(37, 99, 235, 0.9),
+                0 0 32px rgba(56, 189, 248, 0.7);
+        }
+
+        /* Specific Button Colors */
+        .btn-telegram .btn-social-icon {
+            background: radial-gradient(circle at center, #0ea5e9, #0369a1);
+            color: #e0f2fe;
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.9);
+        }
+
+        .btn-instagram .btn-social-icon {
+            background: conic-gradient(from 180deg, #f97316, #ec4899, #6366f1, #22c55e, #f97316);
+            color: #fef9c3;
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.9);
+        }
+
+        .btn-whatsapp .btn-social-icon {
+            background: radial-gradient(circle at center, #22c55e, #15803d);
+            color: #dcfce7;
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
+        }
+
+        .btn-channel .btn-social-icon {
+            background: radial-gradient(circle at center, #2563eb, #1e3a8a);
+            color: #dbeafe;
+            box-shadow: 0 0 18px rgba(37, 99, 235, 0.9);
+        }
+
+        .btn-group .btn-social-icon {
+            background: radial-gradient(circle at center, #a855f7, #7e22ce);
+            color: #f5f3ff;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.9);
+        }
+
+        /* Scroll Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(31, 41, 55, 0.9);
+            padding: 1rem 1.25rem 1.5rem;
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 1));
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .footer-inner span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-inner i {
+            color: #3b82f6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .center-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero-text h3 {
+                font-size: 0.9rem;
+            }
+
+            .hero-text p {
+                font-size: 0.8rem;
+            }
+
+            .btn-glow {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SolOfler SHOP در حال بارگذاری...</div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar animate-on-scroll">
+            <div class="nav-left">
+                <div class="nav-logo">
+                    <!-- قرار دادن لوگوی SolOfler در اینجا -->
+                    <!-- نام فایل لوگو را مطابق فایل خودتان تنظیم کنید -->
+                    <img src="solofler-logo.png" alt="SolOfler Logo">
+                </div>
+                <div>
+                    <div class="nav-title">SolOfler SHOP</div>
+                    <div class="nav-subtitle">مارکت تخصصی اکانت فری فایر</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link" onclick="scrollToSection('home')">خانه</button>
+                <button class="nav-link" onclick="scrollToSection('social')">شبکه‌های اجتماعی</button>
+                <button class="nav-link" onclick="scrollToSection('contact')">راه‌های ارتباط</button>
+                <button class="nav-link" onclick="scrollToSection('buttons')">دکمه‌های ارتباطی</button>
+                <button class="nav-cta" onclick="openTelegramAd()">
+                    <i class="fa-brands fa-telegram"></i>
+                    ثبت آگهی اکانت
+                </button>
+            </div>
+        </nav>
+
+        <!-- Center Logo -->
+        <div class="center-logo-wrapper animate-on-scroll">
+            <div class="center-logo">
+                <!-- همان لوگو در مرکز صفحه -->
+                <img src="solofler-logo.png" alt="SolOfler Logo Center">
+            </div>
+        </div>
+
+        <!-- Home / Hero Section -->
+        <section id="home" class="glass-card animate-on-scroll">
+            <div class="hero">
+                <div class="hero-text">
+                    <div class="hero-highlight">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        خرید و فروش امن اکانت‌های فری فایر
+                    </div>
+                    <h1>Welcome to SolOfler SHOP</h1>
+                    <h3>Buy and sell Free Fire accounts safely.</h3>
+                    <p>
+                        در SolOfler SHOP می‌توانید اکانت‌های فری فایر خود را با امنیت کامل و تحت نظارت واسطه‌های
+                        معتبر سول آفلر خرید و فروش کنید. ثبت آگهی، بررسی اکانت، هماهنگی پرداخت و انتقال اکانت، همگی
+                        در یک فضای حرفه‌ای و گیمینگ انجام می‌شود.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="btn-glow" onclick="openTelegramAd()">
+                            <i class="fa-brands fa-telegram"></i>
+                            Post Free Fire Account Advertisement
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('contact')">
+                            <i class="fa-solid fa-headset"></i>
+                            مشاهده راه‌های ارتباط با سول آفلر
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <div class="hero-card-inner">
+                        <div class="hero-card-header">
+                            <div>
+                                <div class="hero-card-title">چرا SolOfler SHOP؟</div>
+                                <span>مارکت تخصصی برای گیمرهای فری فایر</span>
+                            </div>
+                            <div class="hero-card-badge">
+                                <i class="fa-solid fa-lock"></i>
+                                امنیت و اعتماد
+                            </div>
+                        </div>
+                        <ul class="hero-card-list">
+                            <li>
+                                <i class="fa-solid fa-user-shield"></i>
+                                واسطه‌های رسمی و تایید شده سول آفلر برای جلوگیری از کلاهبرداری.
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-bolt"></i>
+                                ثبت سریع آگهی اکانت از طریق تلگرام و هماهنگی آسان.
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-gamepad"></i>
+                                تمرکز کامل بر روی اکانت‌های Free Fire و نیازهای گیمرها.
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-globe"></i>
+                                لینک‌های رسمی، چنل‌ها و گپ چت برای ارتباط مستقیم با تیم سول آفلر.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Section -->
+        <section id="social" class="glass-card animate-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+                <div>
+                    <h2>Social Section</h2>
+                    <span>شبکه‌های اجتماعی رسمی SolOfler</span>
+                </div>
+            </div>
+
+            <div class="social-grid">
+                <div class="social-item">
+                    <h3>Instagram</h3>
+                    <p>صفحه رسمی سول آفلر در اینستاگرام:</p>
+                    <span>@SolOfler</span>
+                </div>
+                <div class="social-item">
+                    <h3>Telegram</h3>
+                    <p>آیدی رسمی سول آفلر در تلگرام:</p>
+                    <span>@SolOfler_Original</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="glass-card animate-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-address-book"></i>
+                </div>
+                <div>
+                    <h2>راه‌های ارتباط با ما</h2>
+                    <span>تنها آیدی‌ها و چنل‌های سول آفلر</span>
+                </div>
+            </div>
+
+            <p class="contact-text">
+                لطفاً برای جلوگیری از هرگونه سوءاستفاده، تنها از آیدی‌ها و چنل‌های زیر برای ارتباط با سول آفلر
+                استفاده کنید. هرگونه آیدی یا کانال دیگر که در این لیست وجود ندارد، رسمی نبوده و ممکن است موجب
+                کلاهبرداری شود.
+            </p>
+
+            <ul class="contact-list">
+                <li><strong>تنها آیدی‌ها و چنل‌های سول آفلر</strong></li>
+                <li><strong>واسطه (فعال)</strong> — <span>@SolOfler_Original</span></li>
+                <li><strong>واسطه (غیرفعال)</strong> — <span>@SolOfler</span></li>
+                <li><strong>ادمین</strong> — <span>@AdSolOfler_SHOP</span></li>
+                <li>
+                    <strong>کانال آگهی اکانت</strong> —
+                    <a href="https://t.me/+uoXVD5b1Zn1jMjdk" target="_blank" rel="noopener">
+                        https://t.me/+uoXVD5b1Zn1jMjdk
+                    </a>
+                </li>
+                <li>
+                    <strong>گپ چت</strong> —
+                    <a href="https://t.me/+pWZvmeYYqvYyMzg0" target="_blank" rel="noopener">
+                        https://t.me/+pWZvmeYYqvYyMzg0
+                    </a>
+                </li>
+                <li>
+                    <strong>کانال واتساپ</strong> —
+                    <a href="https://whatsapp.com/channel/0029VbDI7rdAu3aIYVZCdU2t" target="_blank" rel="noopener">
+                        https://whatsapp.com/channel/0029VbDI7rdAu3aIYVZCdU2t
+                    </a>
+                </li>
+                <li>
+                    <strong>Instagram</strong> —
+                    <a href="https://www.instagram.com/solofler?igsh=MTh5MDBtbXAzcDI5bw==" target="_blank" rel="noopener">
+                        https://www.instagram.com/solofler?igsh=MTh5MDBtbXAzcDI5bw==
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Buttons Section -->
+        <section id="buttons" class="glass-card animate-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fa-solid fa-square-arrow-up-right"></i>
+                </div>
+                <div>
+                    <h2>دکمه‌های ارتباطی</h2>
+                    <span>دسترسی سریع به آیدی‌ها و چنل‌ها</span>
+                </div>
+            </div>
+
+            <div class="buttons-grid">
+                <!-- Telegram Button -->
+                <button class="btn-social btn-telegram" onclick="openTelegramAd()">
+                    <div class="btn-social-label">
+                        <span>Telegram</span>
+                        <span>ثبت آگهی اکانت فری فایر</span>
+                    </div>
+                    <div class="btn-social-icon">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                </button>
+
+                <!-- Instagram Button -->
+                <button class="btn-social btn-instagram" onclick="openLink('https://www.instagram.com/solofler?igsh=MTh5MDBtbXAzcDI5bw==')">
+                    <div class="btn-social-label">
+                        <span>Instagram</span>
+                        <span>صفحه رسمی SolOfler</span>
+                    </div>
+                    <div class="btn-social-icon">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                </button>
+
+                <!-- WhatsApp Channel Button -->
+                <button class="btn-social btn-whatsapp" onclick="openLink('https://whatsapp.com/channel/0029VbDI7rdAu3aIYVZCdU2t')">
+                    <div class="btn-social-label">
+                        <span>WhatsApp Channel</span>
+                        <span>کانال واتساپ سول آفلر</span>
+                    </div>
+                    <div class="btn-social-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                </button>
+
+                <!-- Advertisement Channel Button -->
+                <button class="btn-social btn-channel" onclick="openLink('https://t.me/+uoXVD5b1Zn1jMjdk')">
+                    <div class="btn-social-label">
+                        <span>Advertisement Channel</span>
+                        <span>کانال آگهی اکانت فری فایر</span>
+                    </div>
+                    <div class="btn-social-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                </button>
+
+                <!-- Group Chat Button -->
+                <button class="btn-social btn-group" onclick="openLink('https://t.me/+pWZvmeYYqvYyMzg0')">
+                    <div class="btn-social-label">
+                        <span>Group Chat</span>
+                        <span>گپ چت سول آفلر</span>
+                    </div>
+                    <div class="btn-social-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <span>
+                <i class="fa-regular fa-copyright"></i>
+                2024 - SolOfler SHOP. تمامی حقوق محفوظ است.
+            </span>
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                تنها مرجع رسمی برای خرید و فروش امن اکانت‌های Free Fire.
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen Logic
+        window.addEventListener("load", function () {
+            const loader = document.getElementById("loader");
+            setTimeout(() => {
+                loader.style.opacity = "0";
+                loader.style.transition = "opacity 0.6s ease";
+                setTimeout(() => {
+                    loader.style.display = "none";
+                }, 600);
+            }, 800);
+        });
+
+        // Scroll to Section
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        // Open External Link
+        function openLink(url) {
+            window.open(url, "_blank", "noopener");
+        }
+
+        // Telegram Deep Link with Prefilled Message
+        function openTelegramAd() {
+            const message =
+                "سلام، می‌خواهم آگهی اکانت فری فایر ثبت کنم.%0A%0Aلطفاً عکس‌های اکانت را برای شما ارسال می‌کنم.";
+            const url = "https://t.me/SolOfler_Original?text=" + message;
+            window.open(url, "_blank", "noopener");
+        }
+
+        // Scroll Animations
+        const animatedElements = document.querySelectorAll(".animate-on-scroll");
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        animatedElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
